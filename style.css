@@ -267,18 +267,6 @@
     color: #94a3b8;
 }
 
-:root {
-    --green-platzi: #98CA3F;
-    --light-bg: #F3F8FF;
-    --dark-text: #1E293B;
-    --dark-bg: #0F172A;
-    --light-text: #E2E8F0;
-    --card-dark-bg: #1E293B;
-    --border-dark: #334155;
-    --border-light: #e5e7eb;
-    --contact-blue: #00A3FF;
-}
-
 html {
     scroll-padding-top: 80px; 
     scroll-behavior: smooth;
@@ -299,7 +287,8 @@ h1, h2, h3, h4, h5, .navbar-brand {
 }
 
 p {
-    text-align: justify;
+    text-align: left;
+    text-wrap: pretty;
 }
 
 
@@ -308,7 +297,6 @@ footer p {
 }
 
 .acerca-texto {
-    text-align: justify;
     font-size: 1.1rem;
     line-height: 1.7;
 }
@@ -486,7 +474,7 @@ footer {
     transform: scale(1.05);
 }
 [data-bs-theme='dark'] .navbar-brand .navbar-logo {
-    content: url('logoweb-dark.png');
+    content: url('logoweb-dark.webp');
 }
 
 /* ======================================= */
@@ -817,66 +805,6 @@ footer {
 
 
 /* ======================================= */
-/* ====== SECCIÓN MIS PASIONES =========== */
-/* ======================================= */
-.friki-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-}
-.friki-item {
-    position: relative;
-    overflow: hidden;
-    border-radius: 0.5rem;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    transform: translateY(20px);
-    opacity: 0;
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-.friki-item a {
-    display: block;
-    height: 100%;
-    cursor: zoom-in;
-}
-.friki-item.visible {
-    transform: translateY(0);
-    opacity: 1;
-}
-.friki-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-.friki-item:hover img {
-    transform: scale(1.1);
-}
-.friki-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
-    color: white;
-    padding: 3rem 1.5rem 1.5rem;
-    transform: translateY(100%);
-    transition: transform 0.4s ease-in-out;
-    pointer-events: none;
-}
-.friki-item a:hover .friki-overlay {
-    transform: translateY(0);
-}
-.friki-overlay h3 {
-    font-weight: 700;
-    margin-bottom: 0.25rem;
-}
-.friki-overlay p {
-    margin: 0;
-    color: #ddd;
-    text-align: left;
-}
-
-/* ======================================= */
 /* ====== SECCIÓN DE CONTACTO ============ */
 /* ======================================= */
 
@@ -990,11 +918,6 @@ footer {
     display: none; 
 }
 
-/* Ocultamos la línea, ya que en el centro suele sobrar */
-.sidebar-line {
-    display: none; 
-}
-
 .social-sidebar a {
     color: var(--dark-text);
     font-size: 1.6rem;
@@ -1007,14 +930,6 @@ footer {
 .social-sidebar a:hover {
     color: var(--green-platzi);
     transform: translateY(-5px);
-}
-.sidebar-line {
-    width: 1px;
-    height: 90px;
-    background-color: var(--dark-text);
-}
-[data-bs-theme='dark'] .sidebar-line {
-    background-color: var(--green-platzi);
 }
 @media (max-width: 991px) {
     .social-sidebar {
@@ -1106,10 +1021,6 @@ footer {
     transform: translateY(-5px) scale(1.15);
     filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.6));
 }
-[data-bs-theme='dark'] .social-sidebar .sidebar-line {
-    background: linear-gradient(to bottom, transparent, #FFD700, transparent);
-    opacity: 0.5;
-}
 
 @media (max-width: 991px) {
     .lamp-container {
@@ -1178,9 +1089,6 @@ footer {
 /* ======================================= */
 /* ====== UTILITARIOS ==================== */
 /* ======================================= */
-.hidden-section {
-    display: none !important;
-}
 [data-bs-theme='dark'] .whatsapp-float {
     box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
 }
@@ -1221,4 +1129,34 @@ footer {
     padding-left: 1.5rem;
     font-style: italic;
     margin: 2rem 0;
+}
+/* ======================================= */
+/* ====== ACCESIBILIDAD: MENOS MOVIMIENTO = */
+/* ======================================= */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .timeline-container,
+    .project-list-item {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ======================================= */
+/* ====== CTA AL FINAL DE ARTÍCULOS ====== */
+/* ======================================= */
+.article-cta {
+    padding: 1.75rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--green-platzi);
+    background-color: rgba(152, 202, 63, 0.08);
+}
+.article-cta p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
 }
