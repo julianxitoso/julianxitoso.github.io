@@ -881,6 +881,12 @@ footer {
 /* ======================================= */
 .article-card {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+.article-card .card-img-top {
+    height: auto;
+    aspect-ratio: 1024 / 506;
+    object-fit: cover;
 }
 .article-card:hover {
     transform: translateY(-8px);
