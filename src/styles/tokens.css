@@ -1,0 +1,81 @@
+/* =========================================================
+   SISTEMA DE DISEÑO — Julián Narváez
+   Paleta derivada del monograma JN: lima, verde profundo,
+   petróleo y una chispa naranja. Base azul noche.
+   ========================================================= */
+
+
+:root {
+    /* --- Marca --- */
+    --lima-300: #B6E07A;
+    --lima-400: #9BD24A;
+    --lima-500: #76BD43;   /* color principal */
+    --lima-600: #4FA83D;
+    --lima-700: #2F7A2B;   /* texto verde en modo claro (contraste 5:1) */
+    --petroleo-500: #14B8A6;
+    --petroleo-700: #0F6E6A;
+    --chispa-500: #F59E0B; /* acento: usar poco, solo para llamar la atención */
+
+    /* --- Neutros (azul noche) --- */
+    --noche-950: #070B16;
+    --noche-900: #0B1120;
+    --noche-800: #111A2E;
+    --noche-700: #1C2740;
+    --noche-600: #2B3754;
+    --gris-400: #94A3B8;
+    --gris-200: #E2E8F0;
+    --gris-50:  #F7F9F5;
+
+    /* --- Degradados --- */
+    --grad-marca: linear-gradient(135deg, var(--lima-400) 0%, var(--petroleo-500) 100%);
+    --grad-texto: linear-gradient(90deg, var(--lima-300), var(--lima-500) 45%, var(--petroleo-500));
+    --glow-lima: 0 0 40px rgba(118, 189, 67, 0.35);
+
+    /* --- Tipografía --- */
+    --font-display: 'Space Grotesk', system-ui, sans-serif; /* títulos */
+    --font-body: 'Inter', system-ui, sans-serif;            /* texto */
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace; /* código, terminal, métricas */
+
+    --text-xs: clamp(0.75rem, 0.72rem + 0.1vw, 0.8rem);
+    --text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.925rem);
+    --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+    --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+    --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+    --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+    --text-3xl: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+    --text-hero: clamp(2.75rem, 1.6rem + 5.5vw, 6rem);
+
+    /* --- Espaciado, radios, movimiento --- */
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+    --space-6: 1.5rem;  --space-8: 2rem;   --space-12: 3rem;   --space-16: 4rem; --space-24: 6rem;
+    --radius-sm: 8px; --radius-md: 14px; --radius-lg: 22px; --radius-full: 999px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --dur-fast: 180ms; --dur-base: 320ms; --dur-slow: 700ms;
+
+    /* --- Roles (modo claro) --- */
+    --bg: var(--gris-50);
+    --surface: #FFFFFF;
+    --surface-2: #EEF3EA;
+    --border: #DCE3D6;
+    --text: var(--noche-900);
+    --text-muted: #55627A;
+    --accent: var(--lima-700);      /* texto y enlaces verdes: contraste AA */
+    --accent-fill: var(--lima-500); /* fondos de botón */
+    --accent-contrast: var(--noche-950); /* texto sobre botón verde (8.5:1) */
+    --glass: rgba(255, 255, 255, 0.65);
+}
+
+[data-theme='dark'],
+[data-bs-theme='dark'] {
+    --bg: var(--noche-900);
+    --surface: var(--noche-800);
+    --surface-2: var(--noche-700);
+    --border: var(--noche-600);
+    --text: var(--gris-200);
+    --text-muted: var(--gris-400);
+    --accent: var(--lima-400);
+    --accent-fill: var(--lima-400);
+    --accent-contrast: var(--noche-950);
+    --glass: rgba(17, 26, 46, 0.6);
+}

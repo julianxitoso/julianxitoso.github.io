@@ -1,0 +1,116 @@
+---
+import { persona, whatsappLink } from '../data/site';
+---
+<section id="contacto" class="section">
+    <div class="container">
+        <div class="panel card">
+            <div class="glow" aria-hidden="true"></div>
+            <div class="copy">
+                <span class="eyebrow" data-reveal>Contacto</span>
+                <h2 class="section-title" data-reveal style="--d:80ms">¿Necesitas optimizar tus procesos?</h2>
+                <p class="section-lead" data-reveal style="--d:160ms">Cuéntame tu desafío y te digo cómo lo resolvería. Disponible para proyectos freelance, consultoría y trabajo remoto.</p>
+
+                <ul class="channels" data-reveal style="--d:220ms">
+                    <li><a href={whatsappLink('Hola Julián, vi tu portafolio y me gustaría hablar sobre un proyecto.')} target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><b>Respuesta rápida</b></a></li>
+                    <li><a href={`mailto:${persona.email}`}><span>Email</span><b>{persona.email}</b></a></li>
+                    <li><a href={persona.linkedin} target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><b>Ver perfil</b></a></li>
+                </ul>
+                <img class="avatar" src="/img/avatar-3d-laptop-recorte.webp" alt="" width="1000" height="1091" loading="lazy" decoding="async">
+            </div>
+
+            <form class="form" action={persona.formspree} method="POST" data-contact-form data-reveal style="--d:120ms">
+                <input type="hidden" name="_subject" value="Nuevo contacto desde el portafolio">
+                <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <fieldset class="needs">
+                    <legend>¿Qué necesitas?</legend>
+                    {['Sistema a medida', 'Automatización', 'Página web', 'Infraestructura', 'Consultoría', 'Empleo remoto'].map((n) => (
+                        <label><input type="checkbox" name="necesidad" value={n}><span>{n}</span></label>
+                    ))}
+                </fieldset>
+
+                <label class="field"><span>Tu nombre</span><input type="text" name="name" autocomplete="name" required></label>
+                <label class="field"><span>Tu correo</span><input type="email" name="email" autocomplete="email" required></label>
+                <label class="field"><span>Cuéntame sobre tu proyecto</span><textarea name="message" rows="4" required></textarea></label>
+
+                <button class="btn btn-primary submit" type="submit" data-magnetic="0.15">
+                    <span data-label>Enviar mensaje</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>
+                </button>
+                <p class="status" data-status role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+    form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const status = form.querySelector<HTMLElement>('[data-status]')!;
+        const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+        const label = form.querySelector<HTMLElement>('[data-label]')!;
+        btn.disabled = true;
+        label.textContent = 'Enviando…';
+        status.className = 'status';
+        try {
+            const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+            if (!res.ok) throw new Error(String(res.status));
+            form.reset();
+            form.classList.add('sent');
+            status.textContent = '¡Mensaje enviado! Te respondo en menos de 24 horas.';
+            status.classList.add('ok');
+            label.textContent = 'Enviado ✓';
+        } catch {
+            status.textContent = 'No se pudo enviar. Escríbeme por WhatsApp o al correo, por favor.';
+            status.classList.add('err');
+            label.textContent = 'Enviar mensaje';
+            btn.disabled = false;
+        }
+    });
+</script>
+
+<style>
+    .panel { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); padding: clamp(1.5rem, 5vw, 4rem); overflow: hidden; }
+    .glow { position: absolute; inset: auto -20% -40% auto; width: 600px; height: 600px; background: radial-gradient(circle, rgba(118, 189, 67, 0.18), transparent 65%); pointer-events: none; z-index: -1; }
+    .copy { position: relative; display: flex; flex-direction: column; }
+    .channels { display: grid; gap: var(--space-3); margin-top: var(--space-8); }
+    .channels a {
+        display: flex; justify-content: space-between; align-items: center; gap: var(--space-4);
+        padding: var(--space-4) var(--space-6); border-radius: var(--radius-md);
+        border: 1px solid var(--border); background: var(--bg);
+        transition: border-color var(--dur-base), transform var(--dur-base) var(--ease-out);
+    }
+    .channels a:hover { border-color: var(--accent); transform: translateX(6px); }
+    .channels span { font-weight: 600; }
+    .channels b { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); font-weight: 400; overflow-wrap: anywhere; text-align: right; }
+    .avatar { width: 62%; max-width: 300px; margin: var(--space-8) auto calc(-1 * clamp(1.5rem, 5vw, 4rem)); align-self: center; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.35)); }
+
+    .form { display: grid; gap: var(--space-4); align-content: start; }
+    .needs { border: 0; padding: 0; margin: 0 0 var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .needs legend { font-weight: 600; margin-bottom: var(--space-3); padding: 0; }
+    .needs label { cursor: pointer; }
+    .needs input { position: absolute; opacity: 0; pointer-events: none; }
+    .needs span { display: inline-block; padding: 0.45rem 0.9rem; border-radius: var(--radius-full); border: 1px solid var(--border); font-size: var(--text-sm); transition: all var(--dur-fast); }
+    .needs input:checked + span { background: var(--accent-fill); color: var(--accent-contrast); border-color: transparent; }
+    .needs input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .field { display: grid; gap: var(--space-2); }
+    .field span { font-size: var(--text-sm); font-weight: 600; color: var(--text-muted); }
+    .field input, .field textarea {
+        width: 100%; padding: 0.85rem 1rem; border-radius: var(--radius-md);
+        border: 1px solid var(--border); background: var(--bg); color: var(--text);
+        font: inherit; resize: vertical;
+        transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+    .submit { justify-self: start; margin-top: var(--space-2); }
+    .submit:disabled { opacity: 0.7; cursor: progress; }
+    .status { font-size: var(--text-sm); min-height: 1.5em; }
+    .status:global(.ok) { color: var(--accent); font-weight: 600; }
+    .status:global(.err) { color: #ef4444; }
+
+    @media (max-width: 900px) {
+        .panel { grid-template-columns: 1fr; }
+        .avatar { display: none; }
+    }
+</style>

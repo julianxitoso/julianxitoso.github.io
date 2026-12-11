@@ -1,0 +1,47 @@
+---
+import Base from './Base.astro';
+interface Props { title: string; description: string; categoria: string; img: string; alt: string; lectura: number; }
+const { title, description, categoria, img, alt, lectura } = Astro.props;
+---
+<Base title={`${title} | Julián Narváez`} description={description} image={img} type="article" whatsappMsg="Hola Julián, leí tu artículo y me gustaría hablar contigo.">
+    <article class="post container">
+        <header class="head">
+            <a class="back" href="/#articulos">← Todos los artículos</a>
+            <p class="meta"><span class="chip">{categoria}</span> {lectura} min de lectura</p>
+            <h1>{title}</h1>
+            <p class="lead">{description}</p>
+        </header>
+        <img class="cover" src={img} alt={alt} width="1600" height="900" fetchpriority="high">
+        <div class="content">
+            <slot />
+            <aside class="cta card">
+                <h2>¿Tienes un proceso que se podría automatizar?</h2>
+                <p>Cuéntame tu caso y te digo cómo lo resolvería. Te respondo en menos de 24 horas.</p>
+                <a class="btn btn-primary" href="/#contacto" data-magnetic>Hablemos de tu proyecto</a>
+            </aside>
+        </div>
+    </article>
+</Base>
+
+<style>
+    .post { padding-top: 140px; }
+    .head { max-width: 760px; margin-inline: auto; text-align: center; }
+    .back { display: inline-block; font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-muted); margin-bottom: var(--space-8); }
+    .back:hover { color: var(--accent); }
+    .meta { display: flex; justify-content: center; align-items: center; gap: var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); margin-bottom: var(--space-4); }
+    h1 { font-size: var(--text-3xl); margin-bottom: var(--space-4); }
+    .lead { font-size: var(--text-lg); color: var(--text-muted); }
+    .cover { width: 100%; max-width: 1100px; margin: var(--space-12) auto; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+    .content { max-width: 720px; margin-inline: auto; font-size: 1.125rem; line-height: 1.8; }
+    .content :global(p) { margin-bottom: var(--space-6); }
+    .content :global(h2) { font-size: var(--text-2xl); margin: var(--space-12) 0 var(--space-4); }
+    .content :global(ul) { list-style: none; display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+    .content :global(ul li) { position: relative; padding-left: 1.6rem; }
+    .content :global(ul li::before) { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+    .content :global(strong) { color: var(--text); }
+    .content :global(blockquote) { margin: var(--space-8) 0; padding: var(--space-6) var(--space-8); border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius-md) var(--radius-md) 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.4; }
+    .content :global(blockquote p) { margin: 0; }
+    .cta { margin-top: var(--space-16); padding: var(--space-8); display: grid; gap: var(--space-4); justify-items: start; }
+    .cta h2 { margin: 0 !important; font-size: var(--text-xl) !important; }
+    .cta p { margin: 0 !important; color: var(--text-muted); font-size: var(--text-base); }
+</style>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 100" role="img" aria-label="JN">
+  <defs>
+    <linearGradient id="jn-lima" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9BD24A"/>
+      <stop offset="1" stop-color="#4FA83D"/>
+    </linearGradient>
+    <linearGradient id="jn-diag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1F7A5C"/>
+      <stop offset="0.45" stop-color="#6DBE45"/>
+      <stop offset="1" stop-color="#9BD24A"/>
+    </linearGradient>
+  </defs>
+  <!-- J -->
+  <path d="M38 8 V58 A24 24 0 0 1 14 82 H10" fill="none" stroke="url(#jn-lima)" stroke-width="20"/>
+  <rect x="2" y="72" width="10" height="20" fill="#F59E0B"/>
+  <!-- N -->
+  <rect x="60" y="8" width="20" height="84" fill="#0F6E6A"/>
+  <polygon points="60,8 80,8 120,92 100,92" fill="url(#jn-diag)"/>
+  <rect x="100" y="8" width="20" height="84" fill="url(#jn-lima)"/>
+</svg>

@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { persona, whatsappLink } from '../data/site';
+
+interface Props {
+    title: string;
+    description: string;
+    image?: string;
+    type?: 'website' | 'article';
+    whatsappMsg?: string;
+}
+const {
+    title,
+    description,
+    image = '/og-image.jpg',
+    type = 'website',
+    whatsappMsg = 'Hola Julián, vi tu portafolio y me gustaría hablar sobre un proyecto.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: persona.nombreCompleto,
+    alternateName: persona.nombre,
+    jobTitle: persona.titulo,
+    url: persona.sitio + '/',
+    image: persona.sitio + '/og-image.jpg',
+    email: 'mailto:' + persona.email,
+    address: { '@type': 'PostalAddress', addressLocality: 'Popayán', addressRegion: 'Cauca', addressCountry: 'CO' },
+    knowsAbout: ['Desarrollo Web Full Stack', 'PHP', 'Python', 'MySQL', 'Automatización de procesos', 'Internet de las Cosas', 'Administración de servidores Linux'],
+    sameAs: [persona.github, persona.linkedin],
+};
+---
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <link rel="canonical" href={canonical}>
+    <meta name="theme-color" content="#0B1120">
+
+    <meta property="og:type" content={type}>
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:url" content={canonical}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:image" content={ogImage}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={ogImage}>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Tema antes de pintar: evita parpadeo -->
+    <script is:inline>
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('js');
+            var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            d.setAttribute('data-theme', t);
+        })();
+    </script>
+
+    <link rel="icon" href="/img/logo-jn.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="sitemap" href="/sitemap-index.xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+    <slot name="head" />
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Nav />
+    <main id="contenido">
+        <slot />
+    </main>
+    <Footer />
+
+    <a class="wa-float" href={whatsappLink(whatsappMsg)} target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp" data-magnetic>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+    </a>
+
+    <script>
+        import { initUI } from '../scripts/ui';
+        initUI();
+    </script>
+</body>
+</html>
+
+<style is:global>
+    .wa-float {
+        position: fixed; right: 22px; bottom: 22px; z-index: 90;
+        width: 58px; height: 58px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: #25D366; color: #fff;
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35);
+        transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base);
+    }
+    .wa-float svg { width: 30px; height: 30px; }
+    .wa-float:hover { box-shadow: 0 14px 40px rgba(37, 211, 102, 0.5); }
+</style>

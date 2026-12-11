@@ -1,0 +1,40 @@
+---
+import { articulos } from '../data/site';
+---
+<section id="articulos" class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow" data-reveal>Artículos</span>
+            <h2 class="section-title" data-reveal style="--d:80ms">Lo que aprendo, lo comparto</h2>
+        </div>
+        <div class="grid">
+            {articulos.map((a, i) => (
+                <a class="card post" href={a.href} data-reveal style={`--d:${i * 100}ms`}>
+                    <div class="cover"><img src={a.img} alt={a.alt} width="1600" height="900" loading="lazy" decoding="async"></div>
+                    <div class="body">
+                        <p class="meta"><span class="chip">{a.categoria}</span> {a.lectura} min de lectura</p>
+                        <h3>{a.titulo}</h3>
+                        <p class="sum">{a.resumen}</p>
+                        <span class="more">Leer artículo <span aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+    .post { display: flex; flex-direction: column; }
+    .cover { overflow: hidden; aspect-ratio: 16 / 9; }
+    .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
+    .post:hover .cover img { transform: scale(1.05); }
+    .body { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); flex: 1; }
+    .meta { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-xs); color: var(--text-muted); font-family: var(--font-mono); }
+    h3 { font-size: var(--text-xl); }
+    .sum { color: var(--text-muted); font-size: var(--text-sm); }
+    .more { margin-top: auto; padding-top: var(--space-2); font-weight: 600; color: var(--accent); }
+    .more span { display: inline-block; transition: transform var(--dur-base) var(--ease-out); }
+    .post:hover .more span { transform: translateX(6px); }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>

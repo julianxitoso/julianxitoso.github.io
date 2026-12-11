@@ -1,0 +1,59 @@
+---
+import { stack } from '../data/site';
+const year = new Date().getFullYear();
+---
+<section id="stack" class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow" data-reveal>Stack tecnológico</span>
+            <h2 class="section-title" data-reveal style="--d:80ms">Las herramientas con las que construyo</h2>
+        </div>
+
+        <div class="groups">
+            {stack.map((g, gi) => (
+                <div class="card group" data-reveal style={`--d:${gi * 80}ms`}>
+                    <h3><span class="gicon" aria-hidden="true">{g.icono}</span>{g.grupo}</h3>
+                    <ul class="techs">
+                        {g.items.map((t) => (
+                            <li class="tech">
+                                {t.img
+                                    ? <img src={t.img} alt="" width="40" height="40" loading="lazy" decoding="async">
+                                    : <span class="mono" aria-hidden="true">{t.n.slice(0, 2)}</span>}
+                                <span class="name">{t.n}</span>
+                                <span class="yrs">
+                                    {t.desde
+                                        ? <><span data-years-since={t.desde}>{year - t.desde}</span>+ años</>
+                                        : <>{t.anos} años</>}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+    .group { padding: var(--space-8); }
+    h3 { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-xl); margin-bottom: var(--space-6); }
+    .gicon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--radius-sm); background: var(--grad-marca); color: var(--noche-950); font-size: 1rem; }
+    .techs { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: var(--space-3); }
+    .tech {
+        display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+        padding: var(--space-4) var(--space-2); border-radius: var(--radius-md);
+        background: var(--surface-2); text-align: center;
+        transition: transform var(--dur-base) var(--ease-spring), background var(--dur-base);
+    }
+    .tech:hover { transform: translateY(-4px); }
+    .tech img { width: 40px; height: 40px; object-fit: contain; transition: transform var(--dur-base) var(--ease-spring); }
+    .tech:hover img { transform: scale(1.15) rotate(-6deg); }
+    .mono { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; background: #F2C811; color: #222; font-weight: 700; font-family: var(--font-mono); }
+    .name { font-weight: 600; font-size: var(--text-sm); line-height: 1.2; }
+    .yrs { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent); }
+    /* algunos logos son negros: aclararlos en modo oscuro */
+    :global([data-theme='dark']) .tech img[src*='bash'],
+    :global([data-theme='dark']) .tech img[src*='nginx'] { filter: brightness(1.6); }
+    @media (max-width: 860px) { .groups { grid-template-columns: 1fr; } }
+</style>

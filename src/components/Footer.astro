@@ -1,0 +1,33 @@
+---
+import { persona } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+    <div class="container inner">
+        <div class="brand">
+            <img src="/img/logo-jn.svg" alt="" width="36" height="28">
+            <div>
+                <strong>Julián Narváez</strong>
+                <span>Ingeniero de Sistemas Full Stack · Popayán, Colombia</span>
+            </div>
+        </div>
+        <ul class="social">
+            <li><a href={persona.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href={persona.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href={`mailto:${persona.email}`}>Email</a></li>
+        </ul>
+        <p class="copy">© <span data-current-year>{year}</span> · Diseñado y construido por Julián Narváez</p>
+    </div>
+</footer>
+
+<style>
+    .footer { border-top: 1px solid var(--border); padding-block: var(--space-12); margin-top: var(--space-16); }
+    .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); }
+    .brand { display: flex; align-items: center; gap: var(--space-3); }
+    .brand strong { display: block; font-family: var(--font-display); }
+    .brand span { font-size: var(--text-sm); color: var(--text-muted); }
+    .social { display: flex; gap: var(--space-6); font-family: var(--font-mono); font-size: var(--text-sm); }
+    .social a { color: var(--text-muted); transition: color var(--dur-fast); }
+    .social a:hover { color: var(--accent); }
+    .copy { width: 100%; font-size: var(--text-xs); color: var(--text-muted); font-family: var(--font-mono); }
+</style>

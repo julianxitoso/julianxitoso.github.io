@@ -1,0 +1,31 @@
+---
+import Article from '../layouts/Article.astro';
+---
+<Article
+    title="Cómo construí un Bot de Precios con Python"
+    description="De tarea manual a script automático: cómo usé Selenium y Pandas para monitorear precios de la competencia y ahorrar 4 horas diarias."
+    categoria="Automatización"
+    img="/img/portada-bot-precios.webp"
+    alt="Robot 3D extrayendo precios de sitios web hacia una hoja de cálculo"
+    lectura={3}
+>
+    <p>En el mundo del retail, conocer el precio de la competencia no es una ventaja, es una necesidad. Durante mi experiencia gestionando tecnología, noté que el equipo de compras perdía horas valiosas revisando manualmente sitios web como Alkosto o MercadoLibre para ajustar nuestros precios.</p>
+    <p>Como desarrollador, vi una oportunidad clara: <strong>si es repetitivo, se puede automatizar.</strong></p>
+
+    <h2>El desafío técnico</h2>
+    <p>El reto no era solo "leer" una página web. Los sitios de e-commerce modernos usan técnicas anti-bot, carga dinámica con JavaScript y estructuras que cambian constantemente. Usar librerías básicas no era suficiente para obtener datos fiables y constantes.</p>
+
+    <blockquote><p>"La automatización no se trata de reemplazar personas, sino de liberar su tiempo para tareas donde la creatividad humana es irremplazable."</p></blockquote>
+
+    <h2>La solución: Python + Selenium</h2>
+    <p>Decidí utilizar <strong>Python</strong> por su robustez en el manejo de datos y <strong>Selenium</strong> para la navegación web. Esta combinación me permitió:</p>
+    <ul>
+        <li>Simular la navegación de un humano real (scroll, clics, esperas aleatorias) para evitar bloqueos.</li>
+        <li>Extraer datos dinámicos que se cargan después del renderizado inicial de la página.</li>
+        <li>Evadir restricciones básicas mediante la rotación de User-Agents.</li>
+    </ul>
+
+    <h2>Resultados e impacto</h2>
+    <p>El script resultante recorre los portales de la competencia, extrae nombres de productos, precios y disponibilidad, y consolida todo en un reporte de Excel limpio usando la librería <strong>Pandas</strong>.</p>
+    <p>Lo que antes tomaba 4 horas diarias al equipo, ahora se ejecuta automáticamente en 15 minutos mientras toman su café de la mañana. Este proyecto reafirmó mi pasión por usar el código para resolver problemas reales de negocio y optimizar la operación de la empresa.</p>
+</Article>
