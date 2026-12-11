@@ -885,7 +885,7 @@ footer {
 }
 .article-card .card-img-top {
     height: auto;
-    aspect-ratio: 1024 / 506;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
 }
 .article-card:hover {
